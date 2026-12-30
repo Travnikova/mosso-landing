@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mosso landing in motion</title>
+<meta name="description" content="Animated landing page concept for the Mosso AI electric toothbrush. The first screen has twelve lime rings behind a black toothbrush: one glows, melts into its neighbour, then the glow and the join travel on round the loop; the Technology section below moves with the scroll and steps through four features. White page with lime glow.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..500&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1a1a1a;--lime:#beff42;--text:"ABC Whyte Inktrap Unlicensed Trial",Inter,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:20px/1.4 var(--text);overflow-x:clip}
+/* headings: lines rise out of a mask, then a lime glow runs through the letters and cools down to black */
+.mask{display:block;overflow:hidden;padding-block:.16em;margin-block:-.16em}
+.line{display:block;white-space:nowrap;transform:translateY(135%);transition:transform .7s cubic-bezier(.215,.61,.355,1)}
+.up .line{transform:none}
+.line span{opacity:.2}
+.line .lit{animation:lit 1.1s ease-in both}
+@keyframes lit{0%,18%{color:var(--lime)}100%{color:var(--ink)}}
+a:focus-visible{outline:2px solid var(--ink)}
+</style>
+</head>
+<body>
+<style>
+/* the first screen is as tall as the device; --u is one unit of the 1440x900 layout, fitted to the window */
+.hero{--u:min(100vw/1440,100svh/900);--g:var(--u);--ox:50%;--oy:50%;position:relative;height:100vh;height:100svh;overflow:hidden}
+#rings,#rings canvas{position:absolute;inset:0;width:100%;height:100%}
+#rings .plain{position:absolute;border-radius:50%;box-shadow:inset 0 0 40px 8px var(--lime)}
+/* brush and rings are one picture: --g is its scale, --ox --oy its centre; the script ties the rings to the brush */
+.brush{position:absolute;left:calc(var(--ox) + 49.7*var(--g));top:calc(var(--oy) - 420.7*var(--g));width:calc(670.3*var(--g))}
+.hero h2{position:absolute;left:3.33%;top:calc(50% - 258*var(--u));margin:0 0 0 calc(-2*var(--u));font:400 calc(112*var(--u))/1 var(--text);letter-spacing:-.03em;white-space:nowrap}
+.offer{position:absolute;left:3.33%;bottom:max(24px,calc(50% - 386*var(--u)));width:318px}
+.offer p{margin:0 0 max(14px,calc(24*var(--u)));font-size:clamp(18px,calc(24*var(--u)),30px);line-height:1.1667;letter-spacing:-.005em;max-width:13.3em}
+.offer a{display:grid;place-items:center;width:clamp(220px,calc(276*var(--u)),340px);height:clamp(50px,calc(61*var(--u)),74px);border-radius:40px;background:var(--ink);color:var(--lime);font-size:clamp(16px,calc(18*var(--u)),22px);font-weight:500;text-decoration:none}
+nav{position:absolute;z-index:2;left:3.33%;right:3.33%;top:24px;display:flex;align-items:center;gap:6px;font:450 14px/20px var(--text)}
+.logo{flex:0 1 calc(50% + 6px);min-width:82px;height:16px;fill:var(--ink)}
+nav a{position:relative;flex:none;display:grid;place-items:center;height:36px;padding:0 14.75px;border-radius:18px;color:var(--ink);text-decoration:none;background:#ffffff4d;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:inset 0 1px 1px #fff,inset 0 3px 5px -1px #1a1a1a12,inset 0 -5px 8px -2px #beff4273,0 6px 14px -4px #1a1a1a29}
+/* the thin glass edge */
+nav a::after{content:"";position:absolute;inset:0;padding:.75px;border-radius:inherit;pointer-events:none;background:linear-gradient(to bottom right,#1a1a1a14 14%,#ffffffe6 39%,#1a1a1a08 61%,#1a1a1a1a 86%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+nav a.act{margin-left:auto}
+nav a.act+a{padding:0;width:36px;margin-left:-4px}
+/* hover: the lime light gathers along the edge, as in the rings */
+nav a,.offer a{transition:box-shadow .35s ease-out,transform .2s ease-out}
+.offer a{box-shadow:inset 0 0 0 0 #beff4200,inset 0 0 0 0 #beff4200,inset 0 0 0 0 #beff4200}
+nav a.arrow{overflow:hidden}
+.arrow span{display:flex;gap:24px;translate:-18px 0;transition:translate .4s cubic-bezier(.45,0,.12,1)}
+.arrow svg{flex:none}
+nav a:focus-visible,.offer a:focus-visible{outline-offset:3px}
+@media(hover:hover){
+ nav a:hover,nav .act:has(+.arrow:hover),nav .act:hover+.arrow{box-shadow:inset 0 1px 1px #fff,inset 0 3px 5px -1px #1a1a1a12,inset 0 0 12px 3px var(--lime),0 6px 14px -4px #8ccc1a61}
+ .arrow:hover span,.act:hover+.arrow span{translate:18px 0}
+ .offer a:hover{box-shadow:inset 0 0 0 2px var(--lime),inset 0 0 14px 3px #beff42e6,inset 0 0 34px 4px #beff42b3}
+}
+nav a:active,.offer a:active{transform:scale(.97)}
+@media(max-width:900px){nav a:not(.act,.act+a){display:none}.logo{flex-basis:82px}}
+/* upright windows: the picture keeps its layout, the heading moves up and the offer down */
+@media(max-aspect-ratio:1/1){
+ .hero h2{top:96px;font-size:min(10vw,9svh)}
+ .offer{bottom:max(28px,env(safe-area-inset-bottom))}
+ .offer a{width:min(276px,60vw)}
+}
+/* phones: the same picture closer up, its left side runs off the screen */
+@media(max-aspect-ratio:3/4){
+ .hero{--g:min(100vw/760,(100svh - 290px)/760);--ox:calc(50% - 190*var(--g));--oy:calc(50% + 1svh)}
+ .hero h2,.offer{left:24px}
+ .hero h2{margin:0}
+ nav{left:24px;right:24px}
+}
+</style>
+<div class="hero"><nav><svg class="logo" viewBox="0 0 81.6 16" preserveAspectRatio="xMinYMid meet" role="img" aria-label="mosso"><path d="M0 15.97V6.7C.01 5.36.42 4.04 1.19 2.94 1.95 1.83 3.03.98 4.29.5 5.54.02 6.91-.07 8.22.24 9.53.54 10.71 1.24 11.62 2.23 12.52 1.22 13.71.51 15.03.19 16.35-.13 17.73-.04 19 .44 20.26.93 21.35 1.78 22.12 2.9 22.89 4.02 23.29 5.34 23.29 6.7V15.97H19.85V6.7C19.85 4.9 18.4 3.46 16.61 3.46S13.37 4.9 13.37 6.7V15.97H9.92V6.7C9.92 4.9 8.47 3.46 6.68 3.46S3.44 4.9 3.44 6.7V15.97Z"/><path fill-rule="evenodd" transform="translate(25.32 0)" d="M0 8a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM3.44 8a4.56 4.56 0 1 0 9.12 0a4.56 4.56 0 1 0-9.12 0Z"/><path transform="translate(42.17 0)" d="M9.68 0H4.84C1.79.02 0 1.78 0 4.1 0 6.98 3.18 8.44 4.5 9.18 5.65 9.83 7.16 10.51 7.16 11.26 7.16 11.97 6.51 12.41 5.8 12.41H.77V15.95H5.89C8.83 15.86 10.67 14.02 10.67 11.52 10.67 8.43 7.42 6.9 5.98 6.06 5.04 5.51 3.48 4.89 3.48 4.18 3.48 3.66 4.01 3.47 4.54 3.47H9.68Z"/><path transform="translate(53.91 0)" d="M9.68 0H4.84C1.79.02 0 1.78 0 4.1 0 6.98 3.18 8.44 4.5 9.18 5.65 9.83 7.16 10.51 7.16 11.26 7.16 11.97 6.51 12.41 5.8 12.41H.77V15.95H5.89C8.83 15.86 10.67 14.02 10.67 11.52 10.67 8.43 7.42 6.9 5.98 6.06 5.04 5.51 3.48 4.89 3.48 4.18 3.48 3.66 4.01 3.47 4.54 3.47H9.68Z"/><path fill-rule="evenodd" transform="translate(65.62 0)" d="M0 8a8 8 0 1 0 16 0a8 8 0 1 0-16 0ZM3.44 8a4.56 4.56 0 1 0 9.12 0a4.56 4.56 0 1 0-9.12 0Z"/></svg><a href="#top">Toothbrush</a><a href="#tech">Technology</a><a href="#tech">App</a><a href="#top">Support</a><a class="act" href="#top">Shop now</a><a class="arrow" href="#top" aria-label="Shop now"><span><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M.5 5h10M6.800 1l4 4-4 4"/></svg><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M.5 5h10M6.800 1l4 4-4 4"/></svg></span></a></nav>
+<div id="top" style="position:absolute;top:0"></div><div id="rings" aria-hidden="true"></div><h2>The AI electric <br>toothbrush</h2><img class="brush" src="brush.webp" alt="Black electric toothbrush with white and lime bristles">
+<div class="offer"><p>Smart dental care that&nbsp;adapts to&nbsp;you</p><a href="#tech">Shop now</a></div></div>
+<style>
+header{padding:96px 24px 0;text-align:center}
+header>span{display:inline-block;padding:7px 20px;border-radius:40px;background:var(--lime);font:500 18px/24px var(--text);vertical-align:top}
+h1{display:flow-root;max-width:756px;margin:24px auto 0;font:400 clamp(27px,2.95vw,42px)/1.1 var(--text);letter-spacing:-.03em;text-wrap:balance}
+/* the tall wrapper sets how long the scroll lasts */
+#tech{--step:152px;--row:600px;height:calc(var(--row) + 165vh);margin-top:-20.5px}
+.pin{position:sticky;top:calc(50vh - var(--row)/2);height:var(--row);max-width:1440px;margin:auto}
+.media{position:absolute;left:11.25%;top:50%;width:min(318px,24vw);aspect-ratio:318/367;transform:translateY(-50%);border-radius:12px;overflow:hidden;background:#efeff1}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s cubic-bezier(.45,0,.35,1)}
+.media img.on{opacity:1}
+.rings{position:absolute;left:50%;top:50%}
+.rings i{position:absolute;border-radius:50%;translate:-50% -50%;will-change:transform}
+.rings i:first-child{width:156px;height:156px;box-shadow:inset 0 0 0 2px var(--lime),inset 0 0 15px 5px var(--lime),inset 0 0 32px 6px var(--lime)}
+.rings i:last-child{width:71px;height:71px;box-shadow:inset 0 0 0 2px var(--lime),inset 0 0 10px 3px var(--lime),inset 0 0 20px 4px var(--lime)}
+.list{position:absolute;left:66.667%;right:20px;top:0;bottom:0;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.list ul{position:absolute;inset:50% 0 auto;margin:0;padding:0;list-style:none;will-change:transform}
+.list li{position:absolute;left:0;width:max-content;max-width:100%;font-size:clamp(17px,1.667vw,24px);line-height:1.1667;letter-spacing:-.005em;transform-origin:0 50%;will-change:transform,opacity}
+.list b{font-weight:500}.list span{opacity:.6}
+.after{height:12vh}
+@media(max-width:760px){
+ #tech{--step:104px;--row:min(600px,640px);margin-top:40px}
+ .media{left:50%;top:0;width:min(230px,52vw);transform:translateX(-50%)}
+ .rings{display:none}
+ .list{left:24px;right:24px;top:auto;height:calc(100% - min(230px,52vw)*1.154 - 12px)}
+ .list li{font-size:20px;line-height:1.2}
+ .list br{display:none}
+}
+</style>
+<header><span>Technology</span><h1>The AI toothbrush analyzes your technique in&nbsp;real&nbsp;time and&nbsp;shows you the&nbsp;spots you&nbsp;miss</h1></header>
+<section id="tech"><div class="pin">
+<div class="media">
+<img class="on" src="motion.jpg" alt="Black toothbrush with its brushing path traced in lime">
+<img src="mouth.jpg" alt="3D jaw model with three teeth highlighted in lime">
+<img src="app.jpg" alt="Hand holding a phone with the Mosso brushing screen">
+<img src="game.jpg" alt="Phone showing a session score of 100">
+</div>
+<div class="rings" aria-hidden="true"><i></i><i></i></div>
+<div class="list"><ul>
+<li><b>AI motion analysis.</b> <span>Recognizes <br>your brushing style</span></li>
+<li><b>3D mouth model.</b> <span>Highlights <br>areas that&nbsp;need another pass</span></li>
+<li><b>App connection.</b> <span>Your brushing <br>history and&nbsp;tips from&nbsp;dentists</span></li>
+<li><b>Gamification.</b> <span>Points <br>and&nbsp;rewards for&nbsp;a&nbsp;perfect clean</span></li>
+</ul></div>
+</div></section>
+<div class="after"></div>
+<script>
+{
+// ---- headings
+const WAVE = 8;       // letters that are lighting up at the same moment
+const PALE = .2;      // how pale a letter is before its turn
+const LINE = 60;      // ms between lines
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = v => Math.min(1, Math.max(0, v));
+
+function split(el) {                    // heading -> lines -> letters, following the real line breaks
+  if (!el.dataset.html) { el.dataset.html = el.innerHTML; el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim()); }
+  el.innerHTML = el.dataset.html;
+  const br = el.querySelector('br'), hard = br && getComputedStyle(br).display !== 'none';
+  const parts = el.dataset.html.split(/<br>/).map(s => s.trim().split(/[ \n]+/));
+  el.innerHTML = parts.map(p => p.map(w => `<i style="font-style:normal">${w}</i>`).join(' ')).join(hard ? '<br>' : ' ');
+  const lines = []; let top = null;
+  for (const w of el.querySelectorAll('i')) {
+    if (top === null || Math.abs(w.offsetTop - top) > 4) { lines.push([]); top = w.offsetTop; }
+    lines.at(-1).push(w.textContent);
+  }
+  el.innerHTML = lines.map((l, n) => `<span class="mask" aria-hidden="true"><span class="line" style="transition-delay:${n * LINE}ms">` +
+    [...l.join(' ')].map(c => /\s/.test(c) ? ' ' : `<span>${c}</span>`).join('') + '</span></span>').join('');
+  return [...el.querySelectorAll('.line span')];
+}
+function fill(chars, p) {               // p = 0..1 along the whole heading
+  const head = p * (chars.length + WAVE);
+  chars.forEach((c, i) => { const u = clamp((head - i) / WAVE); c.classList.toggle('lit', u > 0); c.style.opacity = PALE + (1 - PALE) * (1 - (1 - u) * (1 - u)); });
+}
+if (!calm) {
+  const first = document.querySelector('.hero h2'), second = document.querySelector('header h1');
+  let a, b, t0 = null, shown = 0, prev = 0;
+  const build = () => { a = split(first); b = split(second); fill(b, shown); if (t0 === null || performance.now() - t0 > 2600) fill(a, t0 === null ? 0 : 1); };
+  build();
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(() => {
+    build();
+    requestAnimationFrame(() => requestAnimationFrame(now => { first.classList.add('up'); t0 = prev = now; requestAnimationFrame(frame); }));
+  });
+  function frame(now) {
+    const dt = Math.min(now - prev, 60); prev = now;
+    const t = now - t0;
+    if (t < 2700) fill(a, clamp((t - 350) / 2000));          // first screen: plays by itself
+    const r = second.getBoundingClientRect(), vh = innerHeight;
+    if (r.top < vh * .92) second.classList.add('up'); else if (r.top > vh) second.classList.remove('up');
+    const to = clamp((vh * .86 - r.top) / (vh * .5));          // second heading: follows the scroll
+    if (Math.abs(to - shown) > .0005) { shown += (to - shown) * (1 - Math.exp(-dt / 140)); fill(b, shown); }
+    requestAnimationFrame(frame);
+  }
+  let w = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; build(); } });
+}
+}
+{
+// ---- liquid rings: one circle glows, joins the next one, the next one glows,
+//      lets go of the previous circle and joins the one after it, and so on round the loop
+const STEP = 3.2;     // seconds from one circle to the next: more is slower
+const RUNNERS = 1;    // how many such chains travel at once (1, 2 or 3)
+// centre x, y and radii, in the 1440x900 layout; the order is the route
+const C = [
+  [92.9, 360.9, 44.6, 106.4], [264, 319.6, 101.5, 143.9], [549, 303.3, 158.6, 158.6], [891, 303.3, 158.6, 158.6], [1176, 319.6, 101.5, 143.9], [1347, 360.9, 44.6, 106.4],
+  [1347, 588.1, 44.6, 106.4], [1176, 629.4, 101.5, 143.9], [891, 645.7, 158.6, 158.6], [549, 645.7, 158.6, 158.6], [264, 629.4, 101.5, 143.9], [92.9, 588.1, 44.6, 106.4]];
+const N = C.length, root = document.getElementById('rings'), brush = document.querySelector('.brush');
+const cv = root.appendChild(document.createElement('canvas'));
+const gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false });
+const FRAG = `precision highp float;
+uniform vec2 res, off; uniform float unit; uniform vec4 c[${N}]; uniform float glow[${N}]; uniform float link[${N}];
+float ell(vec2 p, vec2 r){ float a = length(p / r), b = length(p / (r * r)); return a * (a - 1.) / max(b, 1e-5); }
+float join(float a, float b, float k){ float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }
+float fall(float d, float r){ return 1. / (1. + exp(3.4 * d / r)); }   // blurred edge, like an inner shadow
+void main(){
+  vec2 p = (vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) - off) / unit;
+  float e[${N}]; float d = 1e5, w = 0., g = 0., s = 0.;
+  for (int i = 0; i < ${N}; i++) {
+    e[i] = ell(p - c[i].xy, c[i].zw); d = min(d, e[i]);
+  }
+  for (int i = 0; i < ${N}; i++) {
+    float q = exp(clamp(-e[i] / 26., -40., 6.)); w += q; g += q * glow[i]; s += q * clamp(min(c[i].z, c[i].w) / 158.6, .3, 1.);
+    if (link[i] > .001) { int n = i + 1; float o = e[0];
+      for (int j = 0; j < ${N}; j++) if (j == n) o = e[j];
+      d = min(d, join(e[i], o, link[i])); }
+  }
+  g /= max(w, 1e-9); s /= max(w, 1e-9);
+  float px = 1. / unit, in_ = clamp(.5 - d / px, 0., 1.);
+  if (in_ <= 0.) { gl_FragColor = vec4(0.); return; }
+  float r = mix(.8, 1.6, g) * s, z = max(-d, 0.);
+  float a = 1. - (1. - mix(.85, 1., g) * fall(z, 24. * r)) * (1. - mix(.65, 1., g) * fall(z, 56. * r)) * (1. - mix(.35, .9, g) * fall(z, 90. * r));
+  a *= in_; gl_FragColor = vec4(vec3(.745, 1., .259) * a, a);
+}`;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const ease = u => { u = Math.min(1, Math.max(0, u)); return u * u * u * (u * (6 * u - 15) + 10); };
+if (!gl) root.innerHTML = C.map(([x, y, a, b]) => `<i class="plain" style="left:calc(var(--ox) + ${x-a-720}*var(--g));top:calc(var(--oy) + ${y-b-450}*var(--g));width:calc(${a*2}*var(--g));height:calc(${b*2}*var(--g))"></i>`).join('');
+else {
+  const pr = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'], [gl.FRAGMENT_SHADER, FRAG]]) {
+    const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o));
+    gl.attachShader(pr, o);
+  }
+  gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n), res = U('res'), uO = U('off'), uS = U('unit'), uC = U('c'), uG = U('glow'), uL = U('link');
+  // how far a full join reaches: big circles make a wider neck
+  const reach = C.map((a, i) => { const b = C[(i + 1) % N]; return 60 + .75 * Math.min(a[2], b[2]); });
+
+  // one step of the chain, u = 0..1 inside it, for the circle that is `now`
+  function state(t) {
+    const glow = new Float32Array(N), link = new Float32Array(N);
+    for (let r = 0; r < RUNNERS; r++) {
+      const s = t / STEP + r * N / RUNNERS, now = Math.floor(s) % N, u = s - Math.floor(s);
+      const prev = (now + N - 1) % N, back = (now + N - 2) % N;
+      // 1. let go of the one before the previous and pull towards `now`   2. `now` lights up
+      link[back] = Math.max(link[back], 1 - ease(u / .4));
+      link[prev] = Math.max(link[prev], ease((u - .06) / .46));
+      glow[prev] = Math.max(glow[prev], 1 - ease((u - .1) / .55));
+      glow[now] = Math.max(glow[now], ease((u - .38) / .58));
+    }
+    return [glow, link.map((v, i) => v * reach[i])];
+  }
+  function draw(t) {
+    const k = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * k), h = Math.round(cv.clientHeight * k);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+    const [g, l] = state(t);
+    const s = brush.offsetWidth / 670.3 * k;      // the rings follow the size and place of the brush
+    gl.uniform4fv(uC, C.flat());
+    gl.uniform2f(uO, brush.offsetLeft * k - 769.7 * s, brush.offsetTop * k - 29.3 * s); gl.uniform1f(uS, s);
+    gl.uniform2f(res, w, h); gl.uniform1fv(uG, g); gl.uniform1fv(uL, l);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  let t = STEP * 1.35, prev = 0, on = false;
+  function frame(now) {
+    if (!on) return;
+    t = (t + Math.min(now - prev, 60) / 1000) % (STEP * N); prev = now;
+    draw(t); requestAnimationFrame(frame);
+  }
+  draw(t);
+  new IntersectionObserver(([e]) => {      // rests while the first screen is out of view
+    const was = on; on = e.isIntersecting && !calm.matches;
+    if (on && !was) { prev = performance.now(); requestAnimationFrame(frame); }
+  }).observe(cv);
+  addEventListener('resize', () => draw(t));
+}
+}
+{
+// ---- technology: driven by the scroll, from the moment the section comes on screen
+const SOFT = 130;     // ms, how softly the motion follows the scroll: more is softer
+const ENTER = .7;     // the motion begins when the block's top edge is this far down the screen
+const DIM = .35;      // opacity of the items that are not active
+
+const tech = document.getElementById('tech'), pin = tech.querySelector('.pin');
+const items = [...tech.querySelectorAll('li')], imgs = [...tech.querySelectorAll('.media img')];
+const [outer, inner] = tech.querySelectorAll('.rings i');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = t => t * t * (3 - 2 * t);
+const last = items.length - 1;
+let pos = null, prev = 0;
+
+function target() {                    // scroll -> position 0..3; it never stands still for long
+  const stick = parseFloat(getComputedStyle(pin).top), from = innerHeight * ENTER;
+  const run = (from - stick) + (tech.offsetHeight - pin.offsetHeight) * .94;
+  const p = clamp((from - tech.getBoundingClientRect().top) / run, 0, 1) * last;
+  const i = Math.min(Math.floor(p), last - 1), u = p - i;
+  return i + u + (smooth(u) - u) * .75;   // eases a little around every item
+}
+function draw() {
+  const step = parseFloat(getComputedStyle(tech).getPropertyValue('--step'));
+  items.forEach((el, i) => {
+    const near = smooth(clamp(1 - Math.abs(i - pos), 0, 1));
+    el.style.opacity = DIM + (1 - DIM) * near;
+    el.style.transform = `translateY(calc(${(i - pos) * step}px - 50%))`;
+  });
+  const on = Math.round(pos);
+  imgs.forEach((el, i) => el.classList.toggle('on', i === on));
+  const open = Math.sin(Math.PI * (pos - Math.floor(pos)));   // rings open between items
+  outer.style.transform = `scale(${1 + .16 * open})`;
+  inner.style.transform = `scale(${1 - .3 * open})`;
+}
+function frame(now) {
+  const to = target(), dt = Math.min(now - prev, 60); prev = now;
+  let next = pos === null || calm.matches ? to : pos + (to - pos) * (1 - Math.exp(-dt / SOFT));
+  if (Math.abs(to - next) < .0004) next = to;
+  if (next !== pos) { pos = next; draw(); }
+  requestAnimationFrame(frame);
+}
+addEventListener('resize', () => pos !== null && draw());
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
